@@ -34,4 +34,4 @@ Most if not all the code come from the lectures.
 
 
 Collin Chiong (collin.chiong@ontariotechu.net)
-Zizong Zhou (zizong.zhou@ontariotechu.net)
+Zisong Zhou (zisong.zhou@ontariotechu.net)
