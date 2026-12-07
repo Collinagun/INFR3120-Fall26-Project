@@ -12,6 +12,8 @@ https://github.com/Collinagun/INFR3120-Fall26-Project
 ## Live Link
 https://infr3120-fall26-project-sb06.onrender.com
 
+## Presentation Link
+placeholder
 
 ## Pages
 - index.ejs - Home page
@@ -23,12 +25,17 @@ https://infr3120-fall26-project-sb06.onrender.com
 
 ## Citations
 
+Elias, Daniel. “Free MLA Citation Generator [Updated For 2026].” MyBib, 2026, https://www.mybib.com/tools/mla-citation-generator. Accessed 7 Dec. 2026.
+
 W3Schools. “CSS Grid Layout.” W3schools.Com, 2019, https://www.w3schools.com/css/css_grid.asp. Accessed 20 Nov. 2026.
 
 W3SCHOOLS. “CSS Tutorial.” W3schools.Com, 2019, https://www.w3schools.com/css/. Accessed 20 Nov. 2026.
 
 W3Schools. “Node.Js Tutorial.” W3schools.Com, 2019, https://www.w3schools.com/nodejs/. Accessed 20 Nov. 2026.
 
+“Db.Collection.insertMany() — MongoDB Manual.” Www.Mongodb.Com, https://www.mongodb.com/docs/manual/reference/method/db.collection.insertMany/. Accessed 7 Dec. 2026.
+
+“$Regex — MongoDB Manual.” Www.Mongodb.Com, https://www.mongodb.com/docs/manual/reference/operator/query/regex/. Accessed 7 Dec. 2026.
 
 Most if not all the code come from the lectures.
 
