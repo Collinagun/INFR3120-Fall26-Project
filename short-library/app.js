@@ -1,3 +1,8 @@
+// MongoDB connection
+require('dotenv').config();
+const connectDB = require('./db');
+connectDB();
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');

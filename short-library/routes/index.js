@@ -1,7 +1,7 @@
 var express = require('express');
 var router = express.Router();
 
-const books = require('../data/books');
+const Book = require('../models/Book');
 
 const genres = {
   'fiction': 'Fiction',
@@ -21,27 +21,41 @@ router.get('/genre', function(req, res) {
 });
 
 // Search books by title, author or genre
-router.get('/search', function(req, res) {
-  const keyword = String(req.query.q || '').trim().toLowerCase();
+router.get('/search', async function(req, res) {
+  const keyword = String(req.query.q || '').trim();
 
   if (!keyword) {
     return res.redirect('/genre');
   }
 
-  const filteredBooks = books.filter(function(book) {
-    return book.title.toLowerCase().includes(keyword) ||
-           book.author.toLowerCase().includes(keyword) ||
-           book.genre.toLowerCase().includes(keyword);
-  });
+  try {
+    const capSens = new RegExp(keyword, 'i');
+    const filteredBooks = await Book.find({
+      $or: [
+        {title: capSens},
+        { author: capSens },
+        { genre: capSens }
+      ]
+    });
 
-  res.render('books', {
+    res.render('books', {
     title: 'Search Results',
     genre: 'Search Results',
     books: filteredBooks
   });
-});
+  } catch (err){
+    // Error block for a just in case
+    console.error(err);
+    res.render('books', {
+    title: 'Error',
+    genre: 'Search Results',
+    books: [], 
+    error: 'Issue with book search'
+    });
+  }// try/catch block end
+}); // router.get end
 
-router.get('/books/:genre', function(req, res) {
+router.get('/books/:genre', async function(req, res) {
   const genreKey = req.params.genre;
   const genreName = genres[genreKey];
 
@@ -49,46 +63,64 @@ router.get('/books/:genre', function(req, res) {
     return res.status(404).send('Genre not found');
   }
 
-  const filteredBooks = books.filter(function(book) {
-    return book.genre === genreKey;
-  });
-
-  res.render('books', {
+  try {
+    const filteredBooks = await Book.find({ genre: genreKey});
+  
+    res.render('books', {
     title: genreName + ' Books',
     genre: genreName,
     books: filteredBooks
   });
-});
+  } catch (err) {
+    console.error(err);
+    res.render('books', {
+      title: 'Error',
+      genre: genreName,
+      books: [], 
+      error: 'Issue with genre'
+    });
+  } // try/catch block end
+}); // router.get end
 
-router.get('/book/:id', function(req, res) {
-  const selectedBook = books.find(function(book) {
-    return book.id === Number(req.params.id);
-  });
+router.get('/book/:id', async function(req, res) {
 
-  if (!selectedBook) {
+  try {
+
+    const selectedBook = await Book.findOne({ id: Number(req.params.id) });
+
+    if (!selectedBook) {
     return res.status(404).send('Book not found');
-  }
+    }
 
-  res.render('book', {
-    title: selectedBook.title,
-    book: selectedBook,
-    genreName: genres[selectedBook.genre]
-  });
-});
+    res.render('book', {
+      title: selectedBook.title,
+      book: selectedBook,
+      genreName: genres[selectedBook.genre]
+    });
+  }  catch (err) {
+    console.error(err);
+    res.status(500).send('Book not found');
+  } // try/catch block end
+}); // router.get end
 
 router.get('/book', function(req, res) {
   res.redirect('/genre');
 });
 
-router.get('/checkout', function(req, res) {
-  const selectedBook = books.find(function(book) {
-    return book.id === Number(req.query.bookId);
-  });
+router.get('/checkout', async function(req, res) {
 
-  res.render('checkout', {
+  try {
+
+    const selectedBook = await Book.findOne({ id: Number(req.query.bookId)});
+
+    res.render('checkout', {
     title: 'Borrow Book',
     book: selectedBook || null
-  });
-});
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Checkout Error');
+  }  // try/catch block end
+}); // router.get end
 
 module.exports = router;
