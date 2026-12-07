@@ -111,11 +111,16 @@ router.get('/checkout', async function(req, res) {
 
   try {
 
-    const selectedBook = await Book.findOne({ id: Number(req.query.bookId)});
+    let selectedBook = null;
+    
+    // Checks database if book is selected, else is null
+    if (req.query.bookId) {
+      selectedBook = await Book.findOne({ id: Number(req.query.bookId)});
+    }
 
     res.render('checkout', {
     title: 'Borrow Book',
-    book: selectedBook || null
+    book: selectedBook
     });
   } catch (err) {
     console.error(err);

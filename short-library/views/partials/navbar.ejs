@@ -2,7 +2,16 @@
     <div class="nav-links">
         <a href="/">Home</a>
         <a href="/genre">Book Catalogue</a>
-        <a href="/book">Book Details</a>
-        <a href="/checkout">Borrow Book</a>
+
+        <% if(user) { %>
+            <!-- Only show Logout security item -->
+            <a href="/my-books">My Borrowed Books</a>
+            <a href="/login/logout">Logout</a> 
+            
+        <% } else { %>
+            <!-- Only show Login security item -->
+            <a href="/login/login">Login</a> <!-- Can redirect to registration -->
+        <% } %>
+
     </div>
 </nav>

@@ -1,3 +1,10 @@
+// For login/register
+const session = require('express-session');
+const passport = require('passport');
+const flash = require('connect-flash');
+
+require('./config/passport')(passport);
+
 // MongoDB connection
 require('dotenv').config();
 const connectDB = require('./db');
@@ -11,6 +18,7 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var loginRouter = require('./routes/login');
 
 var app = express();
 
@@ -24,8 +32,27 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use(session({
+  secret: 'null', // You can change this to anything
+  resave: false,
+  saveUninitialized: false
+}));
+
+app.use(flash());
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Makes logged-in user available in all EJS files
+app.use((req, res, next) => {
+  res.locals.user = req.user || null;
+  res.locals.message = req.flash('error'); // For login errors
+  next();
+});
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/login', loginRouter)
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
