@@ -20,6 +20,27 @@ router.get('/genre', function(req, res) {
   res.render('genre', { title: 'Catalogue' });
 });
 
+// Search books by title, author or genre
+router.get('/search', function(req, res) {
+  const keyword = String(req.query.q || '').trim().toLowerCase();
+
+  if (!keyword) {
+    return res.redirect('/genre');
+  }
+
+  const filteredBooks = books.filter(function(book) {
+    return book.title.toLowerCase().includes(keyword) ||
+           book.author.toLowerCase().includes(keyword) ||
+           book.genre.toLowerCase().includes(keyword);
+  });
+
+  res.render('books', {
+    title: 'Search Results',
+    genre: 'Search Results',
+    books: filteredBooks
+  });
+});
+
 router.get('/books/:genre', function(req, res) {
   const genreKey = req.params.genre;
   const genreName = genres[genreKey];

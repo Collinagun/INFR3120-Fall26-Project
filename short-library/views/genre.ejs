@@ -19,12 +19,16 @@
     <main class="catalogue-content">
       <h2>Book Catalogue</h2>
 
-      <input
-        type="search"
-        id="book-search"
-        placeholder="Search for a book..."
-        aria-label="Search for a book"
-      >
+      <form action="/search" method="GET">
+          <input
+            type="search"
+            id="book-search"
+            name="q"
+            placeholder="Search for a book..."
+            aria-label="Search for a book"
+            required
+          >
+        </form>
       <h3>Browse by Genre</h3>
 
       <div class="genre-grid">

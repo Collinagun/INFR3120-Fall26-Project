@@ -355,15 +355,23 @@ footer {
 .book-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 15px;
   margin-top: 30px;
 }
 
 .book-actions a {
   display: inline-block;
+  align-items: center;
+  justify-content: center;
   padding: 14px 25px;
   border-radius: 5px;
   text-decoration: none;
+  margin-top: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  min-width: 170px;
+  box-sizing: border-box;
 }
 
 .back-button {
@@ -419,4 +427,11 @@ footer {
 
 .book-card .borrow-button:hover {
     background-color: #555;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
 }

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,9 +15,16 @@
     </header>
 
     <%- include('partials/navbar') %>
+
     <main class="catalogue-content">
-        <h2><%= genre %> Books</h2>
-        <p>Explore books in the <%= genre %> category.</p>
+
+        <% if (genre === 'Search Results') { %>
+            <h2>Search Results</h2>
+            <p><%= books.length %> book(s) found.</p>
+        <% } else { %>
+            <h2><%= genre %> Books</h2>
+            <p>Explore books in the <%= genre %> category.</p>
+        <% } %>
 
         <div class="genre-grid">
             <% if (books.length > 0) { %>
@@ -39,22 +47,29 @@
                             <strong>Status:</strong>
                             <%= book.available ? 'Available' : 'Unavailable' %>
                         </p>
+
                         <a href="/book/<%= book.id %>"
                            class="borrow-button">
                             View Details
                         </a>
+
                     </div>
                 <% }); %>
             <% } else { %>
-                <p>No books found in this category.</p>
+                <% if (genre === 'Search Results') { %>
+                    <p>No matching books found. Please try another keyword.</p>
+                <% } else { %>
+                    <p>No books found in this category.</p>
+                <% } %>
             <% } %>
-
         </div>
+
         <p>
             <a href="/genre" class="borrow-button">
-                Back to Genres
+                Back to Catalogue
             </a>
         </p>
+
     </main>
 
     <footer>
