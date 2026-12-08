@@ -153,4 +153,36 @@ router.get('/my-books', async function(req, res, next) {
   }
 });
 
+// Process book borrowing
+router.post('/checkout', async function(req, res, next) {
+
+  if (!req.isAuthenticated()) {
+    return res.redirect('/login/login');
+  }
+
+  try {
+    const selectedBook = await Book.findOne({
+      id: Number(req.body.bookId)
+    });
+
+    if (!selectedBook || !selectedBook.available) {
+      return res.status(400).send('Book is not available');
+    }
+
+    // Add the book to the user's borrowed books
+    await User.findByIdAndUpdate(req.user._id, {
+      $addToSet: { borrowedBooks: selectedBook._id }
+    });
+
+    // Update book availability
+    selectedBook.available = false;
+    await selectedBook.save();
+
+    // Redirect to My Borrowed Books
+    res.redirect('/my-books');
+
+  } catch (err) {
+    next(err);
+  }
+});
 module.exports = router;
