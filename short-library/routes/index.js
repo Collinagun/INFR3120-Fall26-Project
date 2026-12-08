@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 
 const Book = require('../models/Book');
+const User = require('../models/User');
 
 const genres = {
   'fiction': 'Fiction',
@@ -127,5 +128,29 @@ router.get('/checkout', async function(req, res) {
     res.status(500).send('Checkout Error');
   }  // try/catch block end
 }); // router.get end
+
+router.get('/my-books', async function(req, res, next) {
+
+  if (!req.isAuthenticated()) {
+    return res.redirect('/login/login');
+  }
+
+  try {
+    const currentUser = await User.findById(req.user._id)
+      .populate('borrowedBooks');
+
+    if (!currentUser) {
+      return res.redirect('/login/login');
+    }
+
+    res.render('my-books', {
+      title: 'My Borrowed Books',
+      books: currentUser.borrowedBooks
+    });
+
+  } catch (err) {
+    next(err);
+  }
+});
 
 module.exports = router;

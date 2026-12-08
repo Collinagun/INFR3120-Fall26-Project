@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet"
+          href="/stylesheets/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Book Borrowing Library</h1>
+        <p>Find your next favorite book!</p>
+    </header>
+
+    <%- include('partials/navbar') %>
+
+    <main class="catalogue-content">
+
+        <h2>My Borrowed Books</h2>
+
+        <p>View and manage your borrowed books.</p>
+
+        <% if (books.length > 0) { %>
+
+            <div class="genre-grid">
+
+                <% books.forEach(function(book) { %>
+
+                    <div class="genre-card book-card">
+
+                        <h3><%= book.title %></h3>
+
+                        <p>
+                            <strong>Author:</strong>
+                            <%= book.author %>
+                        </p>
+
+                        <p>
+                            <strong>Year:</strong>
+                            <%= book.year %>
+                        </p>
+
+                        <a href="/book/<%= book.id %>"
+                           class="borrow-button">
+                            View Details
+                        </a>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        <% } else { %>
+
+            <p>You have not borrowed any books yet.</p>
+
+        <% } %>
+
+        <a href="/genre" class="borrow-button">
+            Browse Books
+        </a>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Book Borrowing Library.</p>
+    </footer>
+
+</body>
+</html>
