@@ -13,6 +13,14 @@ const genres = {
   'non-fiction': 'Non-Fiction'
 };
 
+// For unauthorized return of books
+function requireLogin(req, res, next) {
+  if (req.user) {
+    return next(); 
+  }
+  res.redirect('/login/login'); 
+}
+
 router.get('/', function(req, res) {
   res.render('index', { title: 'Home' });
 });
@@ -183,6 +191,31 @@ router.post('/checkout', async function(req, res, next) {
 
   } catch (err) {
     next(err);
+  }
+});
+
+// Process book returning
+router.post('/my-books/remove/:id', requireLogin, async function(req, res) {
+  try {
+    const bookId = req.params.id; // The MongoDB _id of the book
+    
+    // .pull() removes the specific ID from the user's borrowedBooks array
+    req.user.borrowedBooks.pull(bookId);
+    
+    // Save the updated user to the database
+    await req.user.save();
+    
+    const returnedBook = await Book.findById(bookId);
+    if (returnedBook) {
+      returnedBook.available = true;
+      await returnedBook.save();
+    }
+
+    // Reload the my-books page
+    res.redirect('/my-books'); 
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error returning book");
   }
 });
 module.exports = router;

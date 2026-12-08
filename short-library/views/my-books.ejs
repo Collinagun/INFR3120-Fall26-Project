@@ -51,6 +51,13 @@
                             View Details
                         </a>
 
+                        <!-- Delete / Return Book button-->>
+                        <form action="/my-books/remove/<%= book._id %>" method="POST" style="margin-top: 10px;">
+                            <button type="submit" class="borrow-button" style="background-color: #dc3545; border-color: #dc3545; width: 100%;">
+                                Return Book
+                            </button>
+                        </form>
+
                     </div>
 
                 <% }); %>
